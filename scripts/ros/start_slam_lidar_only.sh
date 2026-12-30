@@ -1,7 +1,7 @@
 #!/bin/bash
-# Cartographie au lidar seul (LDS-02 branché sur le PC via usbipd, sans robot).
-# Prérequis Windows (admin) : usbipd attach --wsl --busid <id>
-DIR="$(cd "$(dirname "$0")" && pwd)"; REPO="$DIR/../.."; source "$DIR/env_pc.sh"
+# Lidar-only mapping (LDS-02 plugged into the PC through usbipd, no robot).
+# Windows prerequisite (admin): usbipd attach --wsl --busid <id>
+DIR="$(cd "$(dirname "$0")" && pwd)"; REPO="$DIR/../.."; source "$DIR/pc_env.sh"
 sudo chmod 666 /dev/ttyUSB0
 ros2 launch ld08_driver ld08.launch.py &
 sleep 3
