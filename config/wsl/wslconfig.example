@@ -1,0 +1,8 @@
+# À copier dans C:\Users\<utilisateur>\.wslconfig puis `wsl --shutdown`.
+# Le mode "mirrored" donne à WSL2 la même adresse IP que Windows, ce qui permet
+# à ROS 2 (DDS multicast) de découvrir les nœuds du Raspberry Pi sur le Wi-Fi.
+[wsl2]
+networkingMode=mirrored
+# Optionnel : ressources allouées à WSL (adapter au PC)
+# memory=8GB
+# processors=4
