@@ -7,7 +7,8 @@ TurtleBot3 **Burger** (Raspberry Pi 4 + OpenCR + **LDS-02** lidar) running **ROS
 mapping of the Polytech corridors (Cartographer SLAM), map post-processing,
 then **autonomous navigation** with Nav2 from a remote PC (Windows + WSL2) over Wi-Fi.
 
-- Final report: [`docs/report/`](docs/report/)
+- Final report : [`docs/report/GSE5_TurtleBot3_report.pdf`](docs/report/GSE5_TurtleBot3_report.pdf)  
+- Slides : [`docs/presentation/GSE5_TurtleBot3_slides.pdf`](docs/presentation/GSE5_TurtleBot3_slides.pdf)
 - Demonstration videos: see [`videos/README.md`](videos/README.md)
 
 ---
