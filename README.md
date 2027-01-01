@@ -7,24 +7,13 @@ TurtleBot3 **Burger** (Raspberry Pi 4 + OpenCR + **LDS-02** lidar) running **ROS
 mapping of the Polytech corridors (Cartographer SLAM), map post-processing,
 then **autonomous navigation** with Nav2 from a remote PC (Windows + WSL2) over Wi-Fi.
 
-📄 Final report: [`docs/report/`](docs/report/)
-🎬 Demonstration videos: see [`videos/README.md`](videos/README.md)
+- Final report: [`docs/report/`](docs/report/)
+- Demonstration videos: see [`videos/README.md`](videos/README.md)
 
 ---
 
 ## 1. Architecture
-
-```
-          Raspberry Pi 4 (Ubuntu Server 22.04, ROS 2 Humble)          Remote PC (Windows + WSL2 Ubuntu 22.04)
- ┌────────────────────────────────────────────────┐   Wi-Fi    ┌──────────────────────────────────────────┐
- │ turtlebot3_bringup                             │  (DDS,     │ Cartographer (SLAM)  → map .pgm/.yaml    │
- │  ├─ turtlebot3_node ◄─USB─► OpenCR ─► motors   │  domain    │ scripts/map_tools/   → corrected map     │
- │  │     /odom /imu /tf /battery_state ◄ cmd_vel │   30)      │ Nav2: map_server, AMCL, planner,         │
- │  └─ ld08_driver ◄─USB─► LDS-02 lidar  → /scan  │ ◄────────► │       controller, costmaps               │
- └────────────────────────────────────────────────┘            │ RViz2: monitoring, navigation goals      │
-                                                                └──────────────────────────────────────────┘
-```
-
+The system is split between the robot and a PC that talk to each other through ROS 2 over Wi-Fi (DDS domain 30, phone hotspot). On the robot, the Raspberry Pi 4 only drives the hardware: `turtlebot3_node` talks to the OpenCR board (motors, wheels and IMU) and publishes `/odom`, `/imu` and `/tf`, while `ld08_driver` reads the LDS-02 lidar and publishes `/scan` at 5 to 10 Hz. The heavy computation runs on the PC (Windows + WSL2). Cartographer first builds the map by SLAM; the map is then corrected by hand, with the stairs and corridor edges drawn as walls and converted back with `png_to_map.py`. Nav2 uses this map to localize the robot (AMCL), plan a path and send speed commands back to the robot on `/cmd_vel`. RViz2 is where we follow the robot and set the initial pose and the goals.
 The Pi only drives the robot hardware; the heavy computation (SLAM, navigation, display) runs on the PC.
 
 ## 2. Repository layout
